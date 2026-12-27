@@ -20,6 +20,10 @@ locals {
       name                  = "Port 8"
       native_networkconf_id = unifi_network.wifi_network.id
     }
+    "1" = {
+      name                  = "Port 1"
+      native_networkconf_id = unifi_network.default.id
+    }
   }
 }
 
@@ -30,7 +34,7 @@ resource "unifi_device_port" "udm_pro" {
   index                 = tonumber(each.key)
   name                  = each.value.name
   native_networkconf_id = each.value.native_networkconf_id
-  forward               = "customize"
+  forward               = each.value.native_networkconf_id == unifi_network.default.id ? "all" : "customize"
   tagged_vlan_mgmt      = "auto"
   setting_preference    = "auto"
   autoneg               = true
