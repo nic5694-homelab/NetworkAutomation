@@ -1,0 +1,8 @@
+---
+collections:
+  - name: arubanetworks.aos_switch
+    version: "==1.7.0"
+  - name: ansible.netcommon
+    version: "==8.8.0"
+  - name: ansible.utils
+    version: "==6.1.1"

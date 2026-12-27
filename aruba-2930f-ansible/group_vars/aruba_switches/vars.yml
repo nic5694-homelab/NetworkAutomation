@@ -1,0 +1,11 @@
+# group_vars/aruba_switches/vars.yml
+ansible_user: ansible
+ansible_password: "{{ vault_ansible_password }}"
+ansible_connection: local
+ansible_network_os: arubanetworks.aos_switch.arubaoss
+ansible_python_interpreter: "{{ ansible_playbook_python }}"
+
+arubaoss_provider:
+  use_ssl: true
+  port: 443
+  validate_certs: false

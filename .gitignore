@@ -5,3 +5,11 @@
 !terraform.tfvars
 !*.tfvars.example
 .DS_Store
+
+.venv/
+collections/
+__pycache__/
+*.py[cod]
+*.retry
+*.vault_pass
+.vault_pass

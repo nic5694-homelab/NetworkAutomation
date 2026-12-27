@@ -1,0 +1,6 @@
+all:
+  children:
+    aruba_switches:
+      hosts:
+        lab_tor:
+          ansible_host: 192.168.1.2

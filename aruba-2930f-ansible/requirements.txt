@@ -1,0 +1,14 @@
+# Pin ansible-core below 2.23: arubanetworks.aos_switch 1.7.0 emits deprecation
+# warnings for exit_json(warnings=...) (removed in 2.23) and
+# ansible.module_utils._text (removed in 2.24).
+# AOS-Switch REST transport uses Ansible's built-in fetch_url (Python stdlib urllib/ssl),
+# so requests/urllib3 and SSH/Paramiko packages are not required.
+ansible-core>=2.21,<2.23
+cryptography==51.0.1
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+packaging==26.4
+PyYAML==6.0.5
+resolvelib==1.2.1
+cffi==2.1.1
+pycparser==3.12

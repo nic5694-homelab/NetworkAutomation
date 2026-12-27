@@ -1,0 +1,23 @@
+---
+- name: Baseline Aruba 2930F switch
+  hosts: lab_tor
+  gather_facts: false
+  collections:
+    - arubanetworks.aos_switch
+
+  tasks:
+    - name: Gather switch system and VLAN facts over REST API
+      arubanetworks.aos_switch.arubaoss_facts:
+        gather_subset:
+          - host_system_info
+        gather_network_resources:
+          - vlans
+        provider: "{{ arubaoss_provider }}"
+      register: switch_facts
+
+    - name: Display switch firmware and VLAN facts
+      ansible.builtin.debug:
+        msg:
+          firmware_version: "{{ switch_facts.ansible_facts.ansible_net_host_system_info.firmware_version | default('unknown') }}"
+          host_system_info: "{{ switch_facts.ansible_facts.ansible_net_host_system_info }}"
+          vlans: "{{ switch_facts.ansible_facts.ansible_network_resources.vlans }}"
